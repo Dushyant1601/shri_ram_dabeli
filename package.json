@@ -1,0 +1,18 @@
+{
+  "name": "shree-ram-dabeli-backend",
+  "version": "1.0.0",
+  "description": "Backend API + static server for Shree Ram Dabeli Center website & CRM",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node --watch server.js"
+  },
+  "dependencies": {
+    "bcryptjs": "^2.4.3",
+    "cors": "^2.8.5",
+    "dotenv": "^16.4.5",
+    "express": "^4.19.2",
+    "jsonwebtoken": "^9.0.2",
+    "qrcode": "^1.5.3"
+  }
+}

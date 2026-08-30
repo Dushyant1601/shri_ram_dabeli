@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Staff CRM — Shree Ram Dabeli Center</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;600;700;800&family=Mukta:wght@400;500;600;700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.min.js"></script>
+</head>
+<body>
+
+<!-- LOGIN -->
+<div class="login-shell" id="view-login">
+  <div class="login-card">
+    <div class="eyebrow">Staff Access</div>
+    <h2>CRM Login</h2>
+    <label>Username</label>
+    <input id="loginUser" placeholder="admin">
+    <label>Password</label>
+    <input id="loginPass" type="password" placeholder="••••••••">
+    <div class="err" id="loginErr"></div>
+    <button class="btn btn-primary" style="width:100%; justify-content:center; margin-top:18px;" onclick="doLogin()">Log In</button>
+    <a class="btn btn-outline" style="width:100%; justify-content:center; margin-top:10px; text-decoration:none;" href="index.html">← Back to site</a>
+    <div class="login-hint">Demo credentials — <b>admin</b> / <b>admin123</b> (set in the backend's <code>.env</code> file — change before real use).</div>
+  </div>
+</div>
+
+<!-- ADMIN -->
+<div id="view-admin" style="display:none;">
+  <div class="admin-shell">
+    <div class="admin-side">
+      <div class="brand"><b>Shree Ram CRM</b><small>Order & Business Manager</small></div>
+      <nav class="admin-nav" id="adminNav">
+        <a href="#" data-panel="dashboard" class="active" onclick="showPanel('dashboard');return false;">📊 <span class="lbl">Dashboard</span></a>
+        <a href="#" data-panel="orders" onclick="showPanel('orders');return false;">🧾 <span class="lbl">Orders</span></a>
+        <a href="#" data-panel="menu" onclick="showPanel('menu');return false;">🍽️ <span class="lbl">Menu</span></a>
+        <a href="#" data-panel="customers" onclick="showPanel('customers');return false;">👥 <span class="lbl">Customers</span></a>
+        <a href="#" data-panel="location" onclick="showPanel('location');return false;">📍 <span class="lbl">Location</span></a>
+      </nav>
+      <div class="logout"><button onclick="doLogout()">Log Out</button></div>
+    </div>
+
+    <div class="admin-main">
+      <div class="admin-topline">
+        <h2 style="margin:0;">Welcome back<span id="adminWelcomeName"></span></h2>
+        <a class="mini-btn outline" href="index.html" style="text-decoration:none;">View public site ↗</a>
+      </div>
+
+      <div class="admin-panel active" id="panel-dashboard">
+        <div class="stat-cards" id="dashStats"></div>
+        <div class="panel-box"><h3>Revenue — last 7 days</h3><canvas id="revChart" height="90"></canvas></div>
+        <div class="panel-box">
+          <h3>Top Selling Items</h3>
+          <table class="crm-table"><thead><tr><th>Item</th><th>Qty Sold</th><th>Revenue</th></tr></thead><tbody id="topItemsBody"></tbody></table>
+        </div>
+      </div>
+
+      <div class="admin-panel" id="panel-orders">
+        <div class="panel-box">
+          <h3>All Orders</h3>
+          <div style="overflow-x:auto;">
+          <table class="crm-table"><thead><tr>
+            <th>Order ID</th><th>Customer</th><th>Type</th><th>Items</th><th>Total</th><th>Payment</th><th>Payment Status</th><th>Ref (Phase 3)</th><th>Order Status</th><th>Time</th><th></th>
+          </tr></thead><tbody id="ordersBody"></tbody></table>
+          </div>
+        </div>
+      </div>
+
+      <div class="admin-panel" id="panel-menu">
+        <div class="panel-box">
+          <h3>Add Menu Item</h3>
+          <div class="form-grid">
+            <div><label>Name</label><input id="newItemName"></div>
+            <div><label>Category</label><input id="newItemCat" placeholder="Dabeli / Shrikhand / Beverages"></div>
+            <div><label>Price (₹)</label><input id="newItemPrice" type="number" min="0"></div>
+            <div><label>Icon</label><select id="newItemIcon"><option value="dabeli">Dabeli</option><option value="shrikhand">Shrikhand</option><option value="drink">Beverage</option></select></div>
+          </div>
+          <label>Description</label><textarea id="newItemDesc" rows="2"></textarea>
+          <button class="btn btn-primary" style="margin-top:14px;" onclick="addMenuItem()">+ Add Item</button>
+        </div>
+        <div class="panel-box">
+          <h3>Current Menu</h3>
+          <table class="crm-table"><thead><tr><th>Item</th><th>Category</th><th>Price</th><th>Available</th><th></th></tr></thead><tbody id="menuAdminBody"></tbody></table>
+        </div>
+      </div>
+
+      <div class="admin-panel" id="panel-customers">
+        <div class="panel-box">
+          <h3>Customers</h3>
+          <table class="crm-table"><thead><tr><th>Name</th><th>Phone</th><th>Orders</th><th>Total Spent</th><th>Last Order</th></tr></thead><tbody id="customersBody"></tbody></table>
+        </div>
+      </div>
+
+      <div class="admin-panel" id="panel-location">
+        <div class="panel-box">
+          <h3>Shop Location</h3>
+          <div class="map-embed" style="height:320px; margin-bottom:16px;"><iframe data-shop-map src="" loading="lazy"></iframe></div>
+          <p data-shop-address></p>
+          <a class="btn btn-primary" data-shop-directions href="#" target="_blank" rel="noopener">Get Directions</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="modal-overlay" id="receiptModal">
+  <div class="modal"><button class="closebtn" onclick="closeAllOverlays()">✕</button><div id="receiptContent"></div></div>
+</div>
+
+<script src="js/api.js"></script>
+<script src="js/admin.js"></script>
+</body>
+</html>

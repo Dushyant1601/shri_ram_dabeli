@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Track Your Order — Shree Ram Dabeli Center</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;600;700;800&family=Mukta:wght@400;500;600;700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<div class="topbar">
+  <div class="row">
+    <a href="index.html" class="brandmark">
+      <span class="seal">SR</span>
+      <span class="name"><span data-shop-name>Shree Ram Dabeli Center</span><small>Gwalior · Est. Street Cart</small></span>
+    </a>
+    <div class="navlinks" style="display:flex;">
+      <a href="index.html">← Back to Menu</a>
+    </div>
+  </div>
+</div>
+
+<div class="track-shell">
+  <div class="eyebrow">Order Tracking</div>
+  <h2 style="margin-bottom:18px;">Where's my order?</h2>
+
+  <div class="track-card">
+    <div class="track-tabs">
+      <button class="active" id="tab-single" onclick="switchTab('single')">Track by Order ID</button>
+      <button id="tab-history" onclick="switchTab('history')">My Recent Orders</button>
+    </div>
+
+    <div id="panel-single">
+      <div class="track-form">
+        <label>Order ID</label>
+        <input id="trackId" placeholder="e.g. SRD-1042">
+        <label>Mobile Number used for the order</label>
+        <input id="trackPhone" placeholder="10-digit mobile number" inputmode="numeric" maxlength="10">
+        <div class="err" id="trackErr"></div>
+        <button class="btn btn-primary" style="width:100%; justify-content:center; margin-top:16px;" id="trackBtn" onclick="trackOrder()">Track Order</button>
+      </div>
+      <div id="trackResult"></div>
+    </div>
+
+    <div id="panel-history" style="display:none;">
+      <div class="track-form">
+        <label>Mobile Number</label>
+        <input id="historyPhone" placeholder="10-digit mobile number" inputmode="numeric" maxlength="10">
+        <div class="err" id="historyErr"></div>
+        <button class="btn btn-primary" style="width:100%; justify-content:center; margin-top:16px;" id="historyBtn" onclick="loadHistory()">Find My Orders</button>
+      </div>
+      <div id="historyResult"></div>
+    </div>
+  </div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script src="js/api.js"></script>
+<script src="js/track.js"></script>
+</body>
+</html>
